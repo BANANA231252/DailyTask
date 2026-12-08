@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="یک ابزار ساده برای برنامه‌ریزی و مدیریت کارهای روزانه">
+  <title>کارهای من | DailyTask</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">برنامه‌ریزی ساده‌تر</p>
+        <h1>کارهای من <span>✦</span></h1>
+        <p class="subtitle">قدم‌های کوچک، پیشرفت‌های بزرگ.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="summary" aria-label="خلاصه کارها">
+      <div class="summary-card">
+        <span class="summary-number" id="totalCount">۰</span>
+        <span class="summary-label">همه کارها</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-number" id="doneCount">۰</span>
+        <span class="summary-label">انجام‌شده</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-number" id="leftCount">۰</span>
+        <span class="summary-label">باقی‌مانده</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>یک کار جدید اضافه کن</h2>
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">عنوان کار</label>
+        <input id="taskInput" type="text" maxlength="100" placeholder="مثلاً: ۲۰ دقیقه مطالعه..." autocomplete="off" required>
+        <button type="submit">＋ افزودن</button>
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="فیلتر کارها">
+          <button class="filter active" data-filter="all" type="button">همه</button>
+          <button class="filter" data-filter="active" type="button">باقی‌مانده</button>
+          <button class="filter" data-filter="done" type="button">انجام‌شده</button>
+        </div>
+        <button id="clearDone" class="clear-button" type="button">پاک‌کردن انجام‌شده‌ها</button>
+      </div>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyState" class="empty-state">هنوز کاری اضافه نکردی. اولین کارت رو ثبت کن! 🌱</p>
+    </section>
+
+    <footer>کارها در همین مرورگر ذخیره می‌شوند؛ موفق باشی! 💜</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
